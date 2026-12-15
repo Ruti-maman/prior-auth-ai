@@ -1,0 +1,15 @@
+# Secrets
+.env
+
+# Case documents are never committed (patient data)
+*.pdf
+
+# Python
+__pycache__/
+.venv/
+.pytest_cache/
+
+# Personal working notes and local editor tooling (not part of the submission)
+PROJECT_GUIDE.md
+CLAUDE.md
+.claude/
