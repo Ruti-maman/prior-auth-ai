@@ -5,6 +5,8 @@ key request and clinical data with an LLM, and returns a recommendation
 (`APPROVE` / `MANUAL_REVIEW`) with an explanation. Every extracted value is linked to
 the document, page and quote it came from.
 
+**Input:** a folder of text-based PDF files (one case). Other file types in the folder are ignored, and scanned pages without a text layer are not read.
+
 > Work in progress. Run instructions, decision logic and known limitations are added
 > as each part is built.
 
@@ -20,3 +22,4 @@ pip install -r requirements.txt
 python -m prior_auth.pdf_reader /path/to/case_folder
 ```
 Prints every document found, its page count and the start of its text.
+Duplicates (an identical file or identical text) are read once and reported.
