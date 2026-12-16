@@ -83,11 +83,13 @@ def build_result(extraction, decision) -> dict:
 
 
 def unverified_values(extraction, documents) -> list[str]:
-    """Values shown in the result whose quote is not on the named page (they do not change the decision)."""
+    """Values shown in the result or the additional details whose quote is not on the named page
+    (they do not change the decision)."""
     request = extraction.request
     shown = [("patient mrn", request.patient.mrn), ("requested date", request.requested_date_of_service)]
     shown += [(f"cpt code {code.value}", code) for code in request.cpt_codes]
     shown += [(f"clinical summary {name}", evidence) for name, evidence in extraction.clinical_summary]
+    shown += [(detail.note, e) for detail in extraction.additional_details for e in detail.evidence]
     problems = []
     for label, evidence in shown:
         if evidence.value:

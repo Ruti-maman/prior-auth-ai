@@ -65,6 +65,7 @@ def approved_case() -> dict:
         "output_wording": {"finding": "Suspicious right upper lobe nodule",
                            "reason": "The documents support tissue sampling."},
         "notes_for_reviewer": [],
+        "additional_details": [],
         "conditions": {
             "suspicious_finding": condition("yes", [ev("Highly suspicious", "ct.pdf", "Highly suspicious for malignancy.")]),
             "tissue_sampling_recommended": condition("yes", [ev("Tissue sampling recommended", "ct.pdf", "Tissue sampling recommended.")]),

@@ -81,6 +81,12 @@ output_wording, which you write from the evidence you quoted:
   requested procedure is justified (for example the lesion location and the patient's condition).
   No numbers or test results. Use only facts quoted from the documents.
 
+## Additional details
+In additional_details, list one item per detail, named "Requesting physician", "Facility", "Diagnosis" (one
+item per ICD-10 code and description) or "Risk of malignancy" (one item per stated estimate, for example a named
+risk model and its percentage), each with the value copied as written and its quote. These are kept for the
+reviewer and do not change the decision.
+
 ## Notes for the reviewer
 List, in notes_for_reviewer, anything a human reviewer should know that does not decide the case, each
 with its quotes: details that differ between documents (for example the patient's age or how the finding was

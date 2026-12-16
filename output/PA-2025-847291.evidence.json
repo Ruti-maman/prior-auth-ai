@@ -3,23 +3,27 @@
   "out_of_range_not_deciding": [],
   "notes_for_reviewer": [
     {
-      "note": "The patient's age differs between documents (72 in the request form and notes, 73 in the PFT report).",
+      "note": "Patient age differs between documents (72 in request, clinical note and CT report; 73 in the PFT report).",
       "quotes_verified": true
     },
     {
-      "note": "How the nodule was discovered differs: the request form cites a prior chest X-ray, while the clinical notes describe annual screening CT and the CT report lists no prior imaging.",
+      "note": "How the nodule was discovered differs: the request cites a prior chest X-ray, while the clinical note cites screening CT and the CT report states no prior imaging was available.",
       "quotes_verified": true
     },
     {
-      "note": "CPT 31632 (each additional lobe) and 77012 (CT guidance for needle placement) may not fit a single-lobe robotic transbronchial biopsy.",
+      "note": "CPT 77012 (CT guidance for needle placement) and 31632 (each additional lobe) may not fit a robotic bronchoscopic biopsy of a single right upper lobe nodule.",
       "quotes_verified": true
     },
     {
-      "note": "Pre-procedure EKG and anesthesia evaluation are not yet completed.",
+      "note": "Pre-procedure EKG and anesthesia evaluation are not yet done.",
       "quotes_verified": true
     },
     {
-      "note": "The PET-CT report is referred to but is not included in the case; the SUVmax is taken from the clinical notes.",
+      "note": "The PET-CT report and the chest X-ray report are referred to but are not included in the case; the SUVmax is taken from the clinical note.",
+      "quotes_verified": true
+    },
+    {
+      "note": "Diagnosis code Z77.22 (environmental tobacco smoke exposure) may not match the documented personal former-smoker history.",
       "quotes_verified": true
     }
   ],
@@ -165,10 +169,10 @@
     ],
     "target_finding": {
       "location_in_request": {
-        "value": "right upper lobe",
+        "value": "right upper lobe posterior segment (segment 2)",
         "document": "01_Prior_Auth_Request_Form.pdf",
         "page": 1,
-        "quote": "Chief Complaint: 72-year-old female with incidentally discovered 18mm right upper lobe pulmonary nodule."
+        "quote": "Follow-up low-dose CT on 10/15/2025 confirmed 18mm part-solid nodule with spiculated margins in the right upper lobe posterior segment (segment 2)."
       },
       "location_in_imaging": {
         "value": "right upper lobe, posterior segment",
@@ -190,20 +194,20 @@
       },
       "same_location": "yes",
       "target_is_certain": "yes",
-      "target_reason": "The request names an 18mm right upper lobe nodule, which matches the 18 x 15 mm right upper lobe posterior segment nodule in the CT report by location and size; the only other nodule is a 4mm left lower lobe ground-glass nodule described as likely benign."
+      "target_reason": "The request names the right upper lobe posterior segment part-solid nodule, matching the CT report's 18 x 15 mm spiculated right upper lobe nodule; the only other nodule is a 4mm ground-glass nodule in the left lower lobe described as likely benign, so location, size and description clearly separate them."
     },
     "other_findings": [
       {
-        "value": "4mm ground-glass nodule in left lower lobe, likely benign",
+        "value": "4mm ground-glass nodule in the left lower lobe",
         "document": "03_CT_Chest_Report.pdf",
-        "page": 2,
-        "quote": "3. 4mm ground-glass nodule in left lower lobe, likely benign."
+        "page": 1,
+        "quote": "- 4mm ground-glass nodule in the left lower lobe (series 3, image 112) - likely benign"
       },
       {
-        "value": "Moderate centrilobular and paraseptal emphysema",
+        "value": "Centrilobular and paraseptal emphysema, moderate severity",
         "document": "03_CT_Chest_Report.pdf",
-        "page": 2,
-        "quote": "2. Moderate centrilobular and paraseptal emphysema, consistent with COPD."
+        "page": 1,
+        "quote": "- Centrilobular and paraseptal emphysema, moderate severity, bilateral upper lobe predominant"
       },
       {
         "value": "Mild bronchial wall thickening",
@@ -214,8 +218,14 @@
       {
         "value": "Coronary artery calcifications",
         "document": "03_CT_Chest_Report.pdf",
-        "page": 2,
-        "quote": "4. Coronary artery calcifications noted. Clinical correlation recommended."
+        "page": 1,
+        "quote": "Coronary artery calcifications are present."
+      },
+      {
+        "value": "Mild degenerative changes of the thoracic spine.",
+        "document": "03_CT_Chest_Report.pdf",
+        "page": 1,
+        "quote": "Mild degenerative changes of the thoracic spine."
       }
     ],
     "clinical_summary": {
@@ -265,19 +275,13 @@
     "conditions": {
       "suspicious_finding": {
         "answer": "yes",
-        "explanation": "The radiologist explicitly states the right upper lobe nodule is highly suspicious for primary lung malignancy and classifies it Lung-RADS 4B; the pulmonologist independently describes it as suspicious for malignancy. The request form quotes the Lung-RADS 4B definition, which the code can compare with the solid component size.",
+        "explanation": "The radiologist explicitly states the right upper lobe nodule is highly suspicious for primary lung malignancy and classifies it Lung-RADS 4B; the pulmonologist independently describes it as suspicious for malignancy. The request form defines the 4B category criteria, and the solid component size is quoted for comparison by code.",
         "evidence": [
           {
             "value": "highly suspicious for primary lung malignancy",
             "document": "03_CT_Chest_Report.pdf",
             "page": 2,
-            "quote": "This is highly suspicious for primary lung malignancy."
-          },
-          {
-            "value": "18mm part-solid nodule in the right upper lobe, posterior segment, with 12mm solid component and spiculated margins",
-            "document": "03_CT_Chest_Report.pdf",
-            "page": 2,
-            "quote": "1. 18mm part-solid nodule in the right upper lobe, posterior segment, with 12mm solid component and spiculated margins."
+            "quote": "1. 18mm part-solid nodule in the right upper lobe, posterior segment, with 12mm solid component and spiculated margins. This is highly suspicious for primary lung malignancy."
           },
           {
             "value": "4B",
@@ -286,7 +290,7 @@
             "quote": "Lung-RADS Category: 4B"
           },
           {
-            "value": "Right upper lobe pulmonary nodule, suspicious for malignancy",
+            "value": "suspicious for malignancy",
             "document": "02_Clinical_Notes_H_and_P.pdf",
             "page": 3,
             "quote": "1. Right upper lobe pulmonary nodule, suspicious for malignancy - 18mm part-solid nodule with spiculated margins and FDG-avidity (SUVmax 4.2)."
@@ -296,16 +300,22 @@
             "document": "01_Prior_Auth_Request_Form.pdf",
             "page": 2,
             "quote": "Lung-RADS Classification: Category 4B (>15mm solid nodule or part-solid with solid component ≥8mm)"
+          },
+          {
+            "value": "12mm",
+            "document": "03_CT_Chest_Report.pdf",
+            "page": 1,
+            "quote": "The nodule demonstrates spiculated margins with a solid component measuring approximately 12mm."
           }
         ],
         "measurements": [
           {
-            "name": "solid component",
+            "name": "Solid component of part-solid nodule",
             "value": {
               "value": "12mm",
               "document": "03_CT_Chest_Report.pdf",
-              "page": 2,
-              "quote": "1. 18mm part-solid nodule in the right upper lobe, posterior segment, with 12mm solid component and spiculated margins."
+              "page": 1,
+              "quote": "The nodule demonstrates spiculated margins with a solid component measuring approximately 12mm."
             },
             "reference": {
               "value": "≥8mm",
@@ -318,7 +328,7 @@
       },
       "tissue_sampling_recommended": {
         "answer": "yes",
-        "explanation": "Both the radiologist and the pulmonologist explicitly recommend tissue sampling. The pulmonologist's reason (smoking history and PET findings) is confirmed by the CT report, which records a 40 pack-year former smoker and a nodule highly suspicious for malignancy.",
+        "explanation": "Two physicians outside the request form explicitly recommend tissue sampling: the radiologist recommends tissue sampling for a nodule highly suspicious for malignancy, and the pulmonologist recommends biopsy because of the smoking history and PET findings. The reason is confirmed by the CT report's description of the nodule as highly suspicious for primary lung malignancy.",
         "evidence": [
           {
             "value": "tissue sampling recommended",
@@ -327,29 +337,29 @@
             "quote": "Recommendation: PET-CT and tissue sampling recommended. Consider multidisciplinary discussion."
           },
           {
-            "value": "Recommend robotic-assisted transbronchial biopsy",
-            "document": "02_Clinical_Notes_H_and_P.pdf",
-            "page": 3,
-            "quote": "1. Tissue Diagnosis: Recommend robotic-assisted transbronchial biopsy with electromagnetic navigation and CT fluoroscopy guidance."
-          },
-          {
             "value": "tissue diagnosis is warranted",
             "document": "02_Clinical_Notes_H_and_P.pdf",
             "page": 3,
             "quote": "Given patient's smoking history and PET findings, tissue diagnosis is warranted prior to consideration of definitive therapy."
+          },
+          {
+            "value": "Recommend robotic-assisted transbronchial biopsy",
+            "document": "02_Clinical_Notes_H_and_P.pdf",
+            "page": 3,
+            "quote": "1. Tissue Diagnosis: Recommend robotic-assisted transbronchial biopsy with electromagnetic navigation and CT fluoroscopy guidance."
           }
         ],
         "measurements": []
       },
       "procedure_matches": {
         "answer": "yes",
-        "explanation": "The pulmonologist explicitly justifies robotic-assisted transbronchial biopsy over CT-guided transthoracic biopsy because of the nodule's peripheral location accessible via airways and the lower pneumothorax risk given the patient's COPD. The COPD is confirmed by the PFT report and the CT report, and the CT report documents patent airways.",
+        "explanation": "The pulmonologist explicitly chooses robotic-assisted transbronchial biopsy over CT-guided transthoracic biopsy because of the nodule's peripheral location accessible via airways and the lower pneumothorax risk given the patient's COPD. The COPD reason is confirmed independently by the pulmonary function test report and by the CT report showing emphysema consistent with COPD.",
         "evidence": [
           {
             "value": "This approach is preferred over CT-guided transthoracic biopsy",
             "document": "02_Clinical_Notes_H_and_P.pdf",
             "page": 3,
-            "quote": "This approach is preferred over CT-guided transthoracic biopsy given:"
+            "quote": "1. Tissue Diagnosis: Recommend robotic-assisted transbronchial biopsy with electromagnetic navigation and CT fluoroscopy guidance. This approach is preferred over CT-guided transthoracic biopsy given:"
           },
           {
             "value": "Peripheral location accessible via airways",
@@ -364,29 +374,29 @@
             "quote": "- Lower pneumothorax risk (important given underlying COPD)"
           },
           {
+            "value": "provides optimal approach for this peripheral lesion while minimizing pneumothorax risk",
+            "document": "01_Prior_Auth_Request_Form.pdf",
+            "page": 2,
+            "quote": "Robotic-assisted bronchoscopy with electromagnetic navigation and CT fluoroscopy guidance provides optimal approach for this peripheral lesion while minimizing pneumothorax risk compared to CT-guided transthoracic needle biopsy (patient has underlying COPD with FEV1 62% predicted)."
+          },
+          {
             "value": "moderate COPD (GOLD Stage 2)",
             "document": "05_Pulmonary_Function_Tests.pdf",
             "page": 2,
             "quote": "OVERALL ASSESSMENT: Findings consistent with moderate COPD (GOLD Stage 2)."
           },
           {
-            "value": "consistent with COPD",
+            "value": "Moderate centrilobular and paraseptal emphysema, consistent with COPD.",
             "document": "03_CT_Chest_Report.pdf",
             "page": 2,
             "quote": "2. Moderate centrilobular and paraseptal emphysema, consistent with COPD."
-          },
-          {
-            "value": "Airways are patent to the subsegmental level",
-            "document": "03_CT_Chest_Report.pdf",
-            "page": 1,
-            "quote": "Airways are patent to the subsegmental level"
           }
         ],
         "measurements": []
       },
       "no_contraindication": {
         "answer": "yes",
-        "explanation": "The laboratory report prints coagulation, blood count and metabolic values with their reference ranges, and the laboratory states the patient is suitable for invasive procedures with no coagulopathy. The interpreting pulmonologist states the patient would tolerate bronchoscopic procedures. The medication list contains no anticoagulant or antiplatelet drug, and no physician states a contraindication.",
+        "explanation": "The laboratory report prints coagulation, blood count and metabolic values with reference ranges, and the laboratory states the patient is suitable for invasive procedures with no evidence of coagulopathy. The interpreting physician of the pulmonary function tests states the patient would tolerate bronchoscopic procedures. The medication list contains no anticoagulant or antiplatelet drug, and no physician states a contraindication. Value-to-range comparison is left to the code.",
         "evidence": [
           {
             "value": "Patient is suitable for invasive procedures from a hematologic and metabolic standpoint.",
@@ -407,7 +417,7 @@
             "quote": "From a pulmonary function standpoint, patient would tolerate bronchoscopic procedures."
           },
           {
-            "value": "adequate respiratory reserve for general anesthesia",
+            "value": "FEV1 >60% predicted",
             "document": "05_Pulmonary_Function_Tests.pdf",
             "page": 2,
             "quote": "FEV1 >60% predicted suggests adequate respiratory reserve for general anesthesia with appropriate precautions."
@@ -475,36 +485,6 @@
             }
           },
           {
-            "name": "WBC",
-            "value": {
-              "value": "7.2 x10³/µL",
-              "document": "04_Laboratory_Results.pdf",
-              "page": 1,
-              "quote": "WBC 7.2 x10³/µL 4.0-11.0"
-            },
-            "reference": {
-              "value": "4.0-11.0",
-              "document": "04_Laboratory_Results.pdf",
-              "page": 1,
-              "quote": "WBC 7.2 x10³/µL 4.0-11.0"
-            }
-          },
-          {
-            "name": "RBC",
-            "value": {
-              "value": "4.52 x10■/µL",
-              "document": "04_Laboratory_Results.pdf",
-              "page": 1,
-              "quote": "RBC 4.52 x10■/µL 3.80-5.20"
-            },
-            "reference": {
-              "value": "3.80-5.20",
-              "document": "04_Laboratory_Results.pdf",
-              "page": 1,
-              "quote": "RBC 4.52 x10■/µL 3.80-5.20"
-            }
-          },
-          {
             "name": "Hemoglobin",
             "value": {
               "value": "13.8 g/dL",
@@ -532,6 +512,36 @@
               "document": "04_Laboratory_Results.pdf",
               "page": 1,
               "quote": "Hematocrit 41.2 % 36.0-46.0"
+            }
+          },
+          {
+            "name": "WBC",
+            "value": {
+              "value": "7.2 x10³/µL",
+              "document": "04_Laboratory_Results.pdf",
+              "page": 1,
+              "quote": "WBC 7.2 x10³/µL 4.0-11.0"
+            },
+            "reference": {
+              "value": "4.0-11.0",
+              "document": "04_Laboratory_Results.pdf",
+              "page": 1,
+              "quote": "WBC 7.2 x10³/µL 4.0-11.0"
+            }
+          },
+          {
+            "name": "RBC",
+            "value": {
+              "value": "4.52",
+              "document": "04_Laboratory_Results.pdf",
+              "page": 1,
+              "quote": "RBC 4.52 x10■/µL 3.80-5.20"
+            },
+            "reference": {
+              "value": "3.80-5.20",
+              "document": "04_Laboratory_Results.pdf",
+              "page": 1,
+              "quote": "RBC 4.52 x10■/µL 3.80-5.20"
             }
           },
           {
@@ -940,7 +950,7 @@
             }
           },
           {
-            "name": "FEV1",
+            "name": "FEV1 % predicted",
             "value": {
               "value": "62%",
               "document": "05_Pulmonary_Function_Tests.pdf",
@@ -953,32 +963,107 @@
               "page": 2,
               "quote": "FEV1 >60% predicted suggests adequate respiratory reserve for general anesthesia with appropriate precautions."
             }
-          },
-          {
-            "name": "FEV1 bronchodilator response",
-            "value": {
-              "value": "90mL (6%)",
-              "document": "05_Pulmonary_Function_Tests.pdf",
-              "page": 1,
-              "quote": "2. Partial bronchodilator response - FEV1 improved 90mL (6%) post-bronchodilator, not meeting criteria for significant reversibility (>12% and >200mL)"
-            },
-            "reference": {
-              "value": ">12% and >200mL",
-              "document": "05_Pulmonary_Function_Tests.pdf",
-              "page": 1,
-              "quote": "2. Partial bronchodilator response - FEV1 improved 90mL (6%) post-bronchodilator, not meeting criteria for significant reversibility (>12% and >200mL)"
-            }
           }
         ]
       }
     },
     "output_wording": {
       "finding": "Suspicious right upper lobe pulmonary nodule",
-      "reason": "Documentation supports a right upper lobe pulmonary nodule described as suspicious for malignancy, with tissue sampling recommended by the radiologist and pulmonologist. Robotic transbronchial biopsy suits the peripheral location accessible via airways and lowers pneumothorax risk given the patient's COPD."
+      "reason": "Imaging and pulmonology notes describe a spiculated, FDG-avid right upper lobe nodule highly suspicious for malignancy, with tissue sampling recommended. Robotic bronchoscopic biopsy suits its peripheral location and lowers pneumothorax risk given the patient's COPD."
     },
+    "additional_details": [
+      {
+        "note": "Requesting physician",
+        "evidence": [
+          {
+            "value": "David Chen, MD",
+            "document": "01_Prior_Auth_Request_Form.pdf",
+            "page": 1,
+            "quote": "Provider Name: David Chen, MD Specialty: Pulmonology"
+          }
+        ]
+      },
+      {
+        "note": "Facility",
+        "evidence": [
+          {
+            "value": "UC Davis Medical Center, Sacramento, CA",
+            "document": "01_Prior_Auth_Request_Form.pdf",
+            "page": 1,
+            "quote": "Facility: UC Davis Medical Center, Sacramento, CA"
+          }
+        ]
+      },
+      {
+        "note": "Diagnosis",
+        "evidence": [
+          {
+            "value": "R91.1 - Solitary pulmonary nodule",
+            "document": "01_Prior_Auth_Request_Form.pdf",
+            "page": 1,
+            "quote": "ICD-10 Diagnosis: R91.1 - Solitary pulmonary nodule"
+          }
+        ]
+      },
+      {
+        "note": "Diagnosis",
+        "evidence": [
+          {
+            "value": "F17.211 - Nicotine dependence, cigarettes, in remission",
+            "document": "01_Prior_Auth_Request_Form.pdf",
+            "page": 1,
+            "quote": "F17.211 - Nicotine dependence, cigarettes, in remission"
+          }
+        ]
+      },
+      {
+        "note": "Diagnosis",
+        "evidence": [
+          {
+            "value": "J44.9 - Chronic obstructive pulmonary disease, unspecified",
+            "document": "01_Prior_Auth_Request_Form.pdf",
+            "page": 1,
+            "quote": "J44.9 - Chronic obstructive pulmonary disease, unspecified"
+          }
+        ]
+      },
+      {
+        "note": "Diagnosis",
+        "evidence": [
+          {
+            "value": "Z77.22 - Contact with and exposure to environmental tobacco smoke",
+            "document": "01_Prior_Auth_Request_Form.pdf",
+            "page": 1,
+            "quote": "Z77.22 - Contact with and exposure to environmental tobacco smoke"
+          }
+        ]
+      },
+      {
+        "note": "Risk of malignancy",
+        "evidence": [
+          {
+            "value": "Brock Model probability of malignancy: 68%",
+            "document": "01_Prior_Auth_Request_Form.pdf",
+            "page": 2,
+            "quote": "Risk Assessment: Brock Model probability of malignancy: 68%. Mayo Clinic Model: 71%."
+          }
+        ]
+      },
+      {
+        "note": "Risk of malignancy",
+        "evidence": [
+          {
+            "value": "Mayo Clinic Model: 71%",
+            "document": "01_Prior_Auth_Request_Form.pdf",
+            "page": 2,
+            "quote": "Risk Assessment: Brock Model probability of malignancy: 68%. Mayo Clinic Model: 71%."
+          }
+        ]
+      }
+    ],
     "notes_for_reviewer": [
       {
-        "note": "The patient's age differs between documents (72 in the request form and notes, 73 in the PFT report).",
+        "note": "Patient age differs between documents (72 in request, clinical note and CT report; 73 in the PFT report).",
         "evidence": [
           {
             "value": "72-year-old",
@@ -995,16 +1080,16 @@
         ]
       },
       {
-        "note": "How the nodule was discovered differs: the request form cites a prior chest X-ray, while the clinical notes describe annual screening CT and the CT report lists no prior imaging.",
+        "note": "How the nodule was discovered differs: the request cites a prior chest X-ray, while the clinical note cites screening CT and the CT report states no prior imaging was available.",
         "evidence": [
           {
-            "value": "CXR revealed suspicious density in RUL",
+            "value": "routine chest X-ray on 10/01/2025",
             "document": "01_Prior_Auth_Request_Form.pdf",
             "page": 1,
-            "quote": "CXR revealed suspicious density in RUL."
+            "quote": "Clinical History: Patient underwent routine chest X-ray on 10/01/2025 as part of lung cancer screening"
           },
           {
-            "value": "annual low-dose CT lung cancer screening",
+            "value": "annual low-dose CT lung cancer screening on 10/15/2025",
             "document": "02_Clinical_Notes_H_and_P.pdf",
             "page": 1,
             "quote": "She underwent annual low-dose CT lung cancer screening on 10/15/2025 given her significant smoking history."
@@ -1018,24 +1103,24 @@
         ]
       },
       {
-        "note": "CPT 31632 (each additional lobe) and 77012 (CT guidance for needle placement) may not fit a single-lobe robotic transbronchial biopsy.",
+        "note": "CPT 77012 (CT guidance for needle placement) and 31632 (each additional lobe) may not fit a robotic bronchoscopic biopsy of a single right upper lobe nodule.",
         "evidence": [
           {
-            "value": "31632",
-            "document": "01_Prior_Auth_Request_Form.pdf",
-            "page": 1,
-            "quote": "31632 - Bronchoscopy with transbronchial lung biopsy, each additional lobe"
-          },
-          {
-            "value": "77012",
+            "value": "77012 - CT guidance for needle placement",
             "document": "01_Prior_Auth_Request_Form.pdf",
             "page": 1,
             "quote": "77012 - CT guidance for needle placement"
+          },
+          {
+            "value": "31632 - Bronchoscopy with transbronchial lung biopsy, each additional lobe",
+            "document": "01_Prior_Auth_Request_Form.pdf",
+            "page": 1,
+            "quote": "31632 - Bronchoscopy with transbronchial lung biopsy, each additional lobe"
           }
         ]
       },
       {
-        "note": "Pre-procedure EKG and anesthesia evaluation are not yet completed.",
+        "note": "Pre-procedure EKG and anesthesia evaluation are not yet done.",
         "evidence": [
           {
             "value": "EKG - to be obtained",
@@ -1052,13 +1137,30 @@
         ]
       },
       {
-        "note": "The PET-CT report is referred to but is not included in the case; the SUVmax is taken from the clinical notes.",
+        "note": "The PET-CT report and the chest X-ray report are referred to but are not included in the case; the SUVmax is taken from the clinical note.",
         "evidence": [
           {
             "value": "PET-CT scan report (10/28/2025)",
             "document": "01_Prior_Auth_Request_Form.pdf",
             "page": 2,
             "quote": "■ PET-CT scan report (10/28/2025) ■ Pulmonary function test results"
+          },
+          {
+            "value": "CXR revealed suspicious density in RUL.",
+            "document": "01_Prior_Auth_Request_Form.pdf",
+            "page": 1,
+            "quote": "CXR revealed suspicious density in RUL."
+          }
+        ]
+      },
+      {
+        "note": "Diagnosis code Z77.22 (environmental tobacco smoke exposure) may not match the documented personal former-smoker history.",
+        "evidence": [
+          {
+            "value": "Z77.22",
+            "document": "01_Prior_Auth_Request_Form.pdf",
+            "page": 1,
+            "quote": "Z77.22 - Contact with and exposure to environmental tobacco smoke"
           }
         ]
       }

@@ -25,6 +25,6 @@
   },
   "recommendation": {
     "status": "APPROVE",
-    "reason": "Documentation supports a right upper lobe pulmonary nodule described as suspicious for malignancy, with tissue sampling recommended by the radiologist and pulmonologist. Robotic transbronchial biopsy suits the peripheral location accessible via airways and lowers pneumothorax risk given the patient's COPD."
+    "reason": "Imaging and pulmonology notes describe a spiculated, FDG-avid right upper lobe nodule highly suspicious for malignancy, with tissue sampling recommended. Robotic bronchoscopic biopsy suits its peripheral location and lowers pneumothorax risk given the patient's COPD."
   }
 }

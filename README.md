@@ -33,6 +33,8 @@ python -m prior_auth.main <path/to/case_folder>
 
 The result is printed and saved to `output/<case_id>.json`. The sources behind every value (document, page and
 quote), the decision reasons and the notes for the reviewer are saved to `output/<case_id>.evidence.json`.
+It also keeps request details that are not part of the result format, each with its quote: the requesting
+physician, the facility, the diagnoses (ICD-10) and any stated risk of malignancy (for example the Brock model).
 One run on the sample case costs about $0.30–0.40 and takes a few minutes.
 
 Checks that need no API key:

@@ -125,9 +125,9 @@ class OutputWording(BaseModel):
 
 
 class ReviewerNote(BaseModel):
-    """Something a human reviewer should know that does not decide the case."""
+    """A short text with its quotes: a note for the reviewer, or a labelled request detail."""
 
-    note: str = Field(description="One short sentence describing the point.")
+    note: str = Field(description="One short sentence, or the name of the detail.")
     evidence: list[Evidence] = Field(description="The quotes the note is based on.")
 
 
@@ -145,6 +145,10 @@ class CaseExtraction(BaseModel):
     clinical_summary: ClinicalSummary
     conditions: Conditions
     output_wording: OutputWording
+    additional_details: list[ReviewerNote] = Field(
+        description="Request details for the reviewer, one item per detail: 'Requesting physician', 'Facility', "
+        "'Diagnosis' (one item per ICD-10 code) and 'Risk of malignancy' (one item per stated estimate)."
+    )
     notes_for_reviewer: list[ReviewerNote] = Field(
         description="Points for the human reviewer that do not change the decision. Empty if there are none."
     )
