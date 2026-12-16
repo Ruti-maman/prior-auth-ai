@@ -9,7 +9,7 @@ import sys
 from dataclasses import dataclass
 from pathlib import Path
 
-import pdfplumber
+import pypdfium2 as pdfium
 
 
 @dataclass(frozen=True)
@@ -35,9 +35,17 @@ def read_pdf(path: Path) -> Document:
     """Turn one PDF file into a Document: its text, page by page, with page numbers.
     Pages are kept separate so the code can flag empty pages and, later,
     check each quote from the LLM against the page it cites.
+    PDFium (the PDF engine of Chrome) decodes every font by its own encoding, as the PDF standard
+    defines it, so symbols such as "≥" come out right.
     """
-    with pdfplumber.open(path) as pdf:
-        pages = [Page(number=i, text=page.extract_text() or "") for i, page in enumerate(pdf.pages, start=1)]
+    pdf = pdfium.PdfDocument(path)
+    try:
+        pages = [
+            Page(number=i + 1, text=pdf[i].get_textpage().get_text_range().replace("\r\n", "\n"))
+            for i in range(len(pdf))
+        ]
+    finally:
+        pdf.close()
     return Document(name=path.name, pages=pages)
 
 
