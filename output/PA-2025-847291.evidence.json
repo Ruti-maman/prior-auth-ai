@@ -1,0 +1,1067 @@
+{
+  "decision_reasons": [],
+  "out_of_range_not_deciding": [],
+  "notes_for_reviewer": [
+    {
+      "note": "The patient's age differs between documents (72 in the request form and notes, 73 in the PFT report).",
+      "quotes_verified": true
+    },
+    {
+      "note": "How the nodule was discovered differs: the request form cites a prior chest X-ray, while the clinical notes describe annual screening CT and the CT report lists no prior imaging.",
+      "quotes_verified": true
+    },
+    {
+      "note": "CPT 31632 (each additional lobe) and 77012 (CT guidance for needle placement) may not fit a single-lobe robotic transbronchial biopsy.",
+      "quotes_verified": true
+    },
+    {
+      "note": "Pre-procedure EKG and anesthesia evaluation are not yet completed.",
+      "quotes_verified": true
+    },
+    {
+      "note": "The PET-CT report is referred to but is not included in the case; the SUVmax is taken from the clinical notes.",
+      "quotes_verified": true
+    }
+  ],
+  "unverified_values": [],
+  "duplicate_files_skipped": [],
+  "extraction": {
+    "request": {
+      "case_id": {
+        "value": "PA-2025-847291",
+        "document": "01_Prior_Auth_Request_Form.pdf",
+        "page": 1,
+        "quote": "Tracking #: PA-2025-847291 Priority: ■ Urgent ■ Routine"
+      },
+      "patient": {
+        "name": {
+          "value": "JOHNSON, MARGARET A.",
+          "document": "01_Prior_Auth_Request_Form.pdf",
+          "page": 1,
+          "quote": "Beneficiary Name: JOHNSON, MARGARET A. Date of Birth: 03/15/1952"
+        },
+        "date_of_birth": {
+          "value": "03/15/1952",
+          "document": "01_Prior_Auth_Request_Form.pdf",
+          "page": 1,
+          "quote": "Beneficiary Name: JOHNSON, MARGARET A. Date of Birth: 03/15/1952"
+        },
+        "mrn": {
+          "value": "847291",
+          "document": "02_Clinical_Notes_H_and_P.pdf",
+          "page": 1,
+          "quote": "Patient: JOHNSON, MARGARET A. DOB: 03/15/1952 MRN: 847291"
+        }
+      },
+      "procedure": {
+        "value": "Robotic-Assisted Transbronchial Lung Biopsy",
+        "document": "01_Prior_Auth_Request_Form.pdf",
+        "page": 1,
+        "quote": "Procedure/Service: Robotic-Assisted Transbronchial Lung Biopsy"
+      },
+      "cpt_codes": [
+        {
+          "value": "31629 - Bronchoscopy with transbronchial lung biopsy",
+          "document": "01_Prior_Auth_Request_Form.pdf",
+          "page": 1,
+          "quote": "CPT Code(s): 31629 - Bronchoscopy with transbronchial lung biopsy"
+        },
+        {
+          "value": "31632 - Bronchoscopy with transbronchial lung biopsy, each additional lobe",
+          "document": "01_Prior_Auth_Request_Form.pdf",
+          "page": 1,
+          "quote": "31632 - Bronchoscopy with transbronchial lung biopsy, each additional lobe"
+        },
+        {
+          "value": "77012 - CT guidance for needle placement",
+          "document": "01_Prior_Auth_Request_Form.pdf",
+          "page": 1,
+          "quote": "77012 - CT guidance for needle placement"
+        }
+      ],
+      "requested_date_of_service": {
+        "value": "December 10, 2025",
+        "document": "01_Prior_Auth_Request_Form.pdf",
+        "page": 1,
+        "quote": "Requested DOS: December 10, 2025"
+      }
+    },
+    "patient_in_each_document": [
+      {
+        "document": "01_Prior_Auth_Request_Form.pdf",
+        "name": {
+          "value": "JOHNSON, MARGARET A.",
+          "document": "01_Prior_Auth_Request_Form.pdf",
+          "page": 1,
+          "quote": "Beneficiary Name: JOHNSON, MARGARET A. Date of Birth: 03/15/1952"
+        },
+        "date_of_birth": {
+          "value": "03/15/1952",
+          "document": "01_Prior_Auth_Request_Form.pdf",
+          "page": 1,
+          "quote": "Beneficiary Name: JOHNSON, MARGARET A. Date of Birth: 03/15/1952"
+        }
+      },
+      {
+        "document": "02_Clinical_Notes_H_and_P.pdf",
+        "name": {
+          "value": "JOHNSON, MARGARET A.",
+          "document": "02_Clinical_Notes_H_and_P.pdf",
+          "page": 1,
+          "quote": "Patient: JOHNSON, MARGARET A. DOB: 03/15/1952 MRN: 847291"
+        },
+        "date_of_birth": {
+          "value": "03/15/1952",
+          "document": "02_Clinical_Notes_H_and_P.pdf",
+          "page": 1,
+          "quote": "Patient: JOHNSON, MARGARET A. DOB: 03/15/1952 MRN: 847291"
+        }
+      },
+      {
+        "document": "03_CT_Chest_Report.pdf",
+        "name": {
+          "value": "JOHNSON, MARGARET A.",
+          "document": "03_CT_Chest_Report.pdf",
+          "page": 1,
+          "quote": "Patient: JOHNSON, MARGARET A. Accession #: CT-2025-284751"
+        },
+        "date_of_birth": {
+          "value": "03/15/1952",
+          "document": "03_CT_Chest_Report.pdf",
+          "page": 1,
+          "quote": "DOB: 03/15/1952 Exam Date: 10/15/2025"
+        }
+      },
+      {
+        "document": "04_Laboratory_Results.pdf",
+        "name": {
+          "value": "JOHNSON, MARGARET A.",
+          "document": "04_Laboratory_Results.pdf",
+          "page": 1,
+          "quote": "Patient: JOHNSON, MARGARET A. Collection Date: 11/08/2025 08:15"
+        },
+        "date_of_birth": {
+          "value": "03/15/1952",
+          "document": "04_Laboratory_Results.pdf",
+          "page": 1,
+          "quote": "DOB: 03/15/1952 Report Date: 11/08/2025 14:32"
+        }
+      },
+      {
+        "document": "05_Pulmonary_Function_Tests.pdf",
+        "name": {
+          "value": "JOHNSON, MARGARET A.",
+          "document": "05_Pulmonary_Function_Tests.pdf",
+          "page": 1,
+          "quote": "Patient: JOHNSON, MARGARET A. Test Date: 11/05/2025"
+        },
+        "date_of_birth": {
+          "value": "03/15/1952",
+          "document": "05_Pulmonary_Function_Tests.pdf",
+          "page": 1,
+          "quote": "DOB: 03/15/1952 (Age: 73) Report Date: 11/05/2025"
+        }
+      }
+    ],
+    "target_finding": {
+      "location_in_request": {
+        "value": "right upper lobe",
+        "document": "01_Prior_Auth_Request_Form.pdf",
+        "page": 1,
+        "quote": "Chief Complaint: 72-year-old female with incidentally discovered 18mm right upper lobe pulmonary nodule."
+      },
+      "location_in_imaging": {
+        "value": "right upper lobe, posterior segment",
+        "document": "03_CT_Chest_Report.pdf",
+        "page": 1,
+        "quote": "There is an 18 x 15 mm part-solid nodule in the right upper lobe, posterior segment (series 3, image 47)."
+      },
+      "size_in_request": {
+        "value": "18mm",
+        "document": "01_Prior_Auth_Request_Form.pdf",
+        "page": 1,
+        "quote": "Chief Complaint: 72-year-old female with incidentally discovered 18mm right upper lobe pulmonary nodule."
+      },
+      "size_in_imaging": {
+        "value": "18 x 15 mm",
+        "document": "03_CT_Chest_Report.pdf",
+        "page": 1,
+        "quote": "There is an 18 x 15 mm part-solid nodule in the right upper lobe, posterior segment (series 3, image 47)."
+      },
+      "same_location": "yes",
+      "target_is_certain": "yes",
+      "target_reason": "The request names an 18mm right upper lobe nodule, which matches the 18 x 15 mm right upper lobe posterior segment nodule in the CT report by location and size; the only other nodule is a 4mm left lower lobe ground-glass nodule described as likely benign."
+    },
+    "other_findings": [
+      {
+        "value": "4mm ground-glass nodule in left lower lobe, likely benign",
+        "document": "03_CT_Chest_Report.pdf",
+        "page": 2,
+        "quote": "3. 4mm ground-glass nodule in left lower lobe, likely benign."
+      },
+      {
+        "value": "Moderate centrilobular and paraseptal emphysema",
+        "document": "03_CT_Chest_Report.pdf",
+        "page": 2,
+        "quote": "2. Moderate centrilobular and paraseptal emphysema, consistent with COPD."
+      },
+      {
+        "value": "Mild bronchial wall thickening",
+        "document": "03_CT_Chest_Report.pdf",
+        "page": 1,
+        "quote": "- Mild bronchial wall thickening consistent with chronic bronchitis"
+      },
+      {
+        "value": "Coronary artery calcifications",
+        "document": "03_CT_Chest_Report.pdf",
+        "page": 2,
+        "quote": "4. Coronary artery calcifications noted. Clinical correlation recommended."
+      }
+    ],
+    "clinical_summary": {
+      "finding": {
+        "value": "Right upper lobe pulmonary nodule, suspicious for malignancy",
+        "document": "02_Clinical_Notes_H_and_P.pdf",
+        "page": 3,
+        "quote": "1. Right upper lobe pulmonary nodule, suspicious for malignancy - 18mm part-solid nodule with spiculated margins and FDG-avidity (SUVmax 4.2)."
+      },
+      "nodule_size": {
+        "value": "18 x 15 mm",
+        "document": "03_CT_Chest_Report.pdf",
+        "page": 1,
+        "quote": "There is an 18 x 15 mm part-solid nodule in the right upper lobe, posterior segment (series 3, image 47)."
+      },
+      "lung_rads": {
+        "value": "4B",
+        "document": "03_CT_Chest_Report.pdf",
+        "page": 2,
+        "quote": "Lung-RADS Category: 4B"
+      },
+      "suv_max": {
+        "value": "4.2",
+        "document": "02_Clinical_Notes_H_and_P.pdf",
+        "page": 3,
+        "quote": "PET-CT (10/28/2025): FDG-avid RUL nodule, SUVmax 4.2."
+      },
+      "fev1_percent": {
+        "value": "62%",
+        "document": "05_Pulmonary_Function_Tests.pdf",
+        "page": 1,
+        "quote": "1. Moderate obstructive ventilatory defect (FEV1 62% predicted, FEV1/FVC 64%)"
+      },
+      "dlco_percent": {
+        "value": "58%",
+        "document": "05_Pulmonary_Function_Tests.pdf",
+        "page": 2,
+        "quote": "4. Moderately reduced diffusion capacity (DLCO 58% predicted) - May reflect emphysematous changes and/or pulmonary vascular component"
+      },
+      "coagulation_status": {
+        "value": "No evidence of coagulopathy.",
+        "document": "04_Laboratory_Results.pdf",
+        "page": 2,
+        "quote": "No evidence of coagulopathy. Renal function adequate."
+      }
+    },
+    "conditions": {
+      "suspicious_finding": {
+        "answer": "yes",
+        "explanation": "The radiologist explicitly states the right upper lobe nodule is highly suspicious for primary lung malignancy and classifies it Lung-RADS 4B; the pulmonologist independently describes it as suspicious for malignancy. The request form quotes the Lung-RADS 4B definition, which the code can compare with the solid component size.",
+        "evidence": [
+          {
+            "value": "highly suspicious for primary lung malignancy",
+            "document": "03_CT_Chest_Report.pdf",
+            "page": 2,
+            "quote": "This is highly suspicious for primary lung malignancy."
+          },
+          {
+            "value": "18mm part-solid nodule in the right upper lobe, posterior segment, with 12mm solid component and spiculated margins",
+            "document": "03_CT_Chest_Report.pdf",
+            "page": 2,
+            "quote": "1. 18mm part-solid nodule in the right upper lobe, posterior segment, with 12mm solid component and spiculated margins."
+          },
+          {
+            "value": "4B",
+            "document": "03_CT_Chest_Report.pdf",
+            "page": 2,
+            "quote": "Lung-RADS Category: 4B"
+          },
+          {
+            "value": "Right upper lobe pulmonary nodule, suspicious for malignancy",
+            "document": "02_Clinical_Notes_H_and_P.pdf",
+            "page": 3,
+            "quote": "1. Right upper lobe pulmonary nodule, suspicious for malignancy - 18mm part-solid nodule with spiculated margins and FDG-avidity (SUVmax 4.2)."
+          },
+          {
+            "value": "Category 4B (>15mm solid nodule or part-solid with solid component ≥8mm)",
+            "document": "01_Prior_Auth_Request_Form.pdf",
+            "page": 2,
+            "quote": "Lung-RADS Classification: Category 4B (>15mm solid nodule or part-solid with solid component ≥8mm)"
+          }
+        ],
+        "measurements": [
+          {
+            "name": "solid component",
+            "value": {
+              "value": "12mm",
+              "document": "03_CT_Chest_Report.pdf",
+              "page": 2,
+              "quote": "1. 18mm part-solid nodule in the right upper lobe, posterior segment, with 12mm solid component and spiculated margins."
+            },
+            "reference": {
+              "value": "≥8mm",
+              "document": "01_Prior_Auth_Request_Form.pdf",
+              "page": 2,
+              "quote": "Lung-RADS Classification: Category 4B (>15mm solid nodule or part-solid with solid component ≥8mm)"
+            }
+          }
+        ]
+      },
+      "tissue_sampling_recommended": {
+        "answer": "yes",
+        "explanation": "Both the radiologist and the pulmonologist explicitly recommend tissue sampling. The pulmonologist's reason (smoking history and PET findings) is confirmed by the CT report, which records a 40 pack-year former smoker and a nodule highly suspicious for malignancy.",
+        "evidence": [
+          {
+            "value": "tissue sampling recommended",
+            "document": "03_CT_Chest_Report.pdf",
+            "page": 2,
+            "quote": "Recommendation: PET-CT and tissue sampling recommended. Consider multidisciplinary discussion."
+          },
+          {
+            "value": "Recommend robotic-assisted transbronchial biopsy",
+            "document": "02_Clinical_Notes_H_and_P.pdf",
+            "page": 3,
+            "quote": "1. Tissue Diagnosis: Recommend robotic-assisted transbronchial biopsy with electromagnetic navigation and CT fluoroscopy guidance."
+          },
+          {
+            "value": "tissue diagnosis is warranted",
+            "document": "02_Clinical_Notes_H_and_P.pdf",
+            "page": 3,
+            "quote": "Given patient's smoking history and PET findings, tissue diagnosis is warranted prior to consideration of definitive therapy."
+          }
+        ],
+        "measurements": []
+      },
+      "procedure_matches": {
+        "answer": "yes",
+        "explanation": "The pulmonologist explicitly justifies robotic-assisted transbronchial biopsy over CT-guided transthoracic biopsy because of the nodule's peripheral location accessible via airways and the lower pneumothorax risk given the patient's COPD. The COPD is confirmed by the PFT report and the CT report, and the CT report documents patent airways.",
+        "evidence": [
+          {
+            "value": "This approach is preferred over CT-guided transthoracic biopsy",
+            "document": "02_Clinical_Notes_H_and_P.pdf",
+            "page": 3,
+            "quote": "This approach is preferred over CT-guided transthoracic biopsy given:"
+          },
+          {
+            "value": "Peripheral location accessible via airways",
+            "document": "02_Clinical_Notes_H_and_P.pdf",
+            "page": 3,
+            "quote": "- Peripheral location accessible via airways"
+          },
+          {
+            "value": "Lower pneumothorax risk (important given underlying COPD)",
+            "document": "02_Clinical_Notes_H_and_P.pdf",
+            "page": 3,
+            "quote": "- Lower pneumothorax risk (important given underlying COPD)"
+          },
+          {
+            "value": "moderate COPD (GOLD Stage 2)",
+            "document": "05_Pulmonary_Function_Tests.pdf",
+            "page": 2,
+            "quote": "OVERALL ASSESSMENT: Findings consistent with moderate COPD (GOLD Stage 2)."
+          },
+          {
+            "value": "consistent with COPD",
+            "document": "03_CT_Chest_Report.pdf",
+            "page": 2,
+            "quote": "2. Moderate centrilobular and paraseptal emphysema, consistent with COPD."
+          },
+          {
+            "value": "Airways are patent to the subsegmental level",
+            "document": "03_CT_Chest_Report.pdf",
+            "page": 1,
+            "quote": "Airways are patent to the subsegmental level"
+          }
+        ],
+        "measurements": []
+      },
+      "no_contraindication": {
+        "answer": "yes",
+        "explanation": "The laboratory report prints coagulation, blood count and metabolic values with their reference ranges, and the laboratory states the patient is suitable for invasive procedures with no coagulopathy. The interpreting pulmonologist states the patient would tolerate bronchoscopic procedures. The medication list contains no anticoagulant or antiplatelet drug, and no physician states a contraindication.",
+        "evidence": [
+          {
+            "value": "Patient is suitable for invasive procedures from a hematologic and metabolic standpoint.",
+            "document": "04_Laboratory_Results.pdf",
+            "page": 2,
+            "quote": "All values within normal limits. Patient is suitable for invasive procedures from a hematologic and metabolic standpoint."
+          },
+          {
+            "value": "No evidence of coagulopathy.",
+            "document": "04_Laboratory_Results.pdf",
+            "page": 2,
+            "quote": "No evidence of coagulopathy. Renal function adequate."
+          },
+          {
+            "value": "patient would tolerate bronchoscopic procedures",
+            "document": "05_Pulmonary_Function_Tests.pdf",
+            "page": 2,
+            "quote": "From a pulmonary function standpoint, patient would tolerate bronchoscopic procedures."
+          },
+          {
+            "value": "adequate respiratory reserve for general anesthesia",
+            "document": "05_Pulmonary_Function_Tests.pdf",
+            "page": 2,
+            "quote": "FEV1 >60% predicted suggests adequate respiratory reserve for general anesthesia with appropriate precautions."
+          }
+        ],
+        "measurements": [
+          {
+            "name": "PT",
+            "value": {
+              "value": "12.1 seconds",
+              "document": "04_Laboratory_Results.pdf",
+              "page": 2,
+              "quote": "PT 12.1 seconds 11.0-13.5"
+            },
+            "reference": {
+              "value": "11.0-13.5",
+              "document": "04_Laboratory_Results.pdf",
+              "page": 2,
+              "quote": "PT 12.1 seconds 11.0-13.5"
+            }
+          },
+          {
+            "name": "INR",
+            "value": {
+              "value": "1.0",
+              "document": "04_Laboratory_Results.pdf",
+              "page": 2,
+              "quote": "INR 1.0 0.9-1.1"
+            },
+            "reference": {
+              "value": "0.9-1.1",
+              "document": "04_Laboratory_Results.pdf",
+              "page": 2,
+              "quote": "INR 1.0 0.9-1.1"
+            }
+          },
+          {
+            "name": "PTT",
+            "value": {
+              "value": "28.4 seconds",
+              "document": "04_Laboratory_Results.pdf",
+              "page": 2,
+              "quote": "PTT 28.4 seconds 25.0-35.0"
+            },
+            "reference": {
+              "value": "25.0-35.0",
+              "document": "04_Laboratory_Results.pdf",
+              "page": 2,
+              "quote": "PTT 28.4 seconds 25.0-35.0"
+            }
+          },
+          {
+            "name": "Platelet Count",
+            "value": {
+              "value": "245 x10³/µL",
+              "document": "04_Laboratory_Results.pdf",
+              "page": 1,
+              "quote": "Platelet Count 245 x10³/µL 150-400"
+            },
+            "reference": {
+              "value": "150-400",
+              "document": "04_Laboratory_Results.pdf",
+              "page": 1,
+              "quote": "Platelet Count 245 x10³/µL 150-400"
+            }
+          },
+          {
+            "name": "WBC",
+            "value": {
+              "value": "7.2 x10³/µL",
+              "document": "04_Laboratory_Results.pdf",
+              "page": 1,
+              "quote": "WBC 7.2 x10³/µL 4.0-11.0"
+            },
+            "reference": {
+              "value": "4.0-11.0",
+              "document": "04_Laboratory_Results.pdf",
+              "page": 1,
+              "quote": "WBC 7.2 x10³/µL 4.0-11.0"
+            }
+          },
+          {
+            "name": "RBC",
+            "value": {
+              "value": "4.52 x10■/µL",
+              "document": "04_Laboratory_Results.pdf",
+              "page": 1,
+              "quote": "RBC 4.52 x10■/µL 3.80-5.20"
+            },
+            "reference": {
+              "value": "3.80-5.20",
+              "document": "04_Laboratory_Results.pdf",
+              "page": 1,
+              "quote": "RBC 4.52 x10■/µL 3.80-5.20"
+            }
+          },
+          {
+            "name": "Hemoglobin",
+            "value": {
+              "value": "13.8 g/dL",
+              "document": "04_Laboratory_Results.pdf",
+              "page": 1,
+              "quote": "Hemoglobin 13.8 g/dL 12.0-16.0"
+            },
+            "reference": {
+              "value": "12.0-16.0",
+              "document": "04_Laboratory_Results.pdf",
+              "page": 1,
+              "quote": "Hemoglobin 13.8 g/dL 12.0-16.0"
+            }
+          },
+          {
+            "name": "Hematocrit",
+            "value": {
+              "value": "41.2 %",
+              "document": "04_Laboratory_Results.pdf",
+              "page": 1,
+              "quote": "Hematocrit 41.2 % 36.0-46.0"
+            },
+            "reference": {
+              "value": "36.0-46.0",
+              "document": "04_Laboratory_Results.pdf",
+              "page": 1,
+              "quote": "Hematocrit 41.2 % 36.0-46.0"
+            }
+          },
+          {
+            "name": "MCV",
+            "value": {
+              "value": "91.2 fL",
+              "document": "04_Laboratory_Results.pdf",
+              "page": 1,
+              "quote": "MCV 91.2 fL 80.0-100.0"
+            },
+            "reference": {
+              "value": "80.0-100.0",
+              "document": "04_Laboratory_Results.pdf",
+              "page": 1,
+              "quote": "MCV 91.2 fL 80.0-100.0"
+            }
+          },
+          {
+            "name": "MCH",
+            "value": {
+              "value": "30.5 pg",
+              "document": "04_Laboratory_Results.pdf",
+              "page": 1,
+              "quote": "MCH 30.5 pg 27.0-33.0"
+            },
+            "reference": {
+              "value": "27.0-33.0",
+              "document": "04_Laboratory_Results.pdf",
+              "page": 1,
+              "quote": "MCH 30.5 pg 27.0-33.0"
+            }
+          },
+          {
+            "name": "MCHC",
+            "value": {
+              "value": "33.5 g/dL",
+              "document": "04_Laboratory_Results.pdf",
+              "page": 1,
+              "quote": "MCHC 33.5 g/dL 32.0-36.0"
+            },
+            "reference": {
+              "value": "32.0-36.0",
+              "document": "04_Laboratory_Results.pdf",
+              "page": 1,
+              "quote": "MCHC 33.5 g/dL 32.0-36.0"
+            }
+          },
+          {
+            "name": "RDW",
+            "value": {
+              "value": "13.1 %",
+              "document": "04_Laboratory_Results.pdf",
+              "page": 1,
+              "quote": "RDW 13.1 % 11.5-14.5"
+            },
+            "reference": {
+              "value": "11.5-14.5",
+              "document": "04_Laboratory_Results.pdf",
+              "page": 1,
+              "quote": "RDW 13.1 % 11.5-14.5"
+            }
+          },
+          {
+            "name": "MPV",
+            "value": {
+              "value": "9.8 fL",
+              "document": "04_Laboratory_Results.pdf",
+              "page": 1,
+              "quote": "MPV 9.8 fL 7.5-11.5"
+            },
+            "reference": {
+              "value": "7.5-11.5",
+              "document": "04_Laboratory_Results.pdf",
+              "page": 1,
+              "quote": "MPV 9.8 fL 7.5-11.5"
+            }
+          },
+          {
+            "name": "Neutrophils %",
+            "value": {
+              "value": "58.2 %",
+              "document": "04_Laboratory_Results.pdf",
+              "page": 1,
+              "quote": "Neutrophils % 58.2 % 40.0-70.0"
+            },
+            "reference": {
+              "value": "40.0-70.0",
+              "document": "04_Laboratory_Results.pdf",
+              "page": 1,
+              "quote": "Neutrophils % 58.2 % 40.0-70.0"
+            }
+          },
+          {
+            "name": "Lymphocytes %",
+            "value": {
+              "value": "30.1 %",
+              "document": "04_Laboratory_Results.pdf",
+              "page": 1,
+              "quote": "Lymphocytes % 30.1 % 20.0-45.0"
+            },
+            "reference": {
+              "value": "20.0-45.0",
+              "document": "04_Laboratory_Results.pdf",
+              "page": 1,
+              "quote": "Lymphocytes % 30.1 % 20.0-45.0"
+            }
+          },
+          {
+            "name": "Monocytes %",
+            "value": {
+              "value": "7.8 %",
+              "document": "04_Laboratory_Results.pdf",
+              "page": 1,
+              "quote": "Monocytes % 7.8 % 2.0-10.0"
+            },
+            "reference": {
+              "value": "2.0-10.0",
+              "document": "04_Laboratory_Results.pdf",
+              "page": 1,
+              "quote": "Monocytes % 7.8 % 2.0-10.0"
+            }
+          },
+          {
+            "name": "Eosinophils %",
+            "value": {
+              "value": "3.2 %",
+              "document": "04_Laboratory_Results.pdf",
+              "page": 1,
+              "quote": "Eosinophils % 3.2 % 1.0-6.0"
+            },
+            "reference": {
+              "value": "1.0-6.0",
+              "document": "04_Laboratory_Results.pdf",
+              "page": 1,
+              "quote": "Eosinophils % 3.2 % 1.0-6.0"
+            }
+          },
+          {
+            "name": "Basophils %",
+            "value": {
+              "value": "0.7 %",
+              "document": "04_Laboratory_Results.pdf",
+              "page": 1,
+              "quote": "Basophils % 0.7 % 0.0-2.0"
+            },
+            "reference": {
+              "value": "0.0-2.0",
+              "document": "04_Laboratory_Results.pdf",
+              "page": 1,
+              "quote": "Basophils % 0.7 % 0.0-2.0"
+            }
+          },
+          {
+            "name": "Absolute Neutrophils",
+            "value": {
+              "value": "4.19 x10³/µL",
+              "document": "04_Laboratory_Results.pdf",
+              "page": 1,
+              "quote": "Absolute Neutrophils 4.19 x10³/µL 1.8-7.7"
+            },
+            "reference": {
+              "value": "1.8-7.7",
+              "document": "04_Laboratory_Results.pdf",
+              "page": 1,
+              "quote": "Absolute Neutrophils 4.19 x10³/µL 1.8-7.7"
+            }
+          },
+          {
+            "name": "Absolute Lymphocytes",
+            "value": {
+              "value": "2.17 x10³/µL",
+              "document": "04_Laboratory_Results.pdf",
+              "page": 1,
+              "quote": "Absolute Lymphocytes 2.17 x10³/µL 1.0-4.8"
+            },
+            "reference": {
+              "value": "1.0-4.8",
+              "document": "04_Laboratory_Results.pdf",
+              "page": 1,
+              "quote": "Absolute Lymphocytes 2.17 x10³/µL 1.0-4.8"
+            }
+          },
+          {
+            "name": "Sodium",
+            "value": {
+              "value": "141 mEq/L",
+              "document": "04_Laboratory_Results.pdf",
+              "page": 1,
+              "quote": "Sodium 141 mEq/L 136-145"
+            },
+            "reference": {
+              "value": "136-145",
+              "document": "04_Laboratory_Results.pdf",
+              "page": 1,
+              "quote": "Sodium 141 mEq/L 136-145"
+            }
+          },
+          {
+            "name": "Potassium",
+            "value": {
+              "value": "4.2 mEq/L",
+              "document": "04_Laboratory_Results.pdf",
+              "page": 1,
+              "quote": "Potassium 4.2 mEq/L 3.5-5.1"
+            },
+            "reference": {
+              "value": "3.5-5.1",
+              "document": "04_Laboratory_Results.pdf",
+              "page": 1,
+              "quote": "Potassium 4.2 mEq/L 3.5-5.1"
+            }
+          },
+          {
+            "name": "Chloride",
+            "value": {
+              "value": "102 mEq/L",
+              "document": "04_Laboratory_Results.pdf",
+              "page": 1,
+              "quote": "Chloride 102 mEq/L 98-107"
+            },
+            "reference": {
+              "value": "98-107",
+              "document": "04_Laboratory_Results.pdf",
+              "page": 1,
+              "quote": "Chloride 102 mEq/L 98-107"
+            }
+          },
+          {
+            "name": "CO2",
+            "value": {
+              "value": "25 mEq/L",
+              "document": "04_Laboratory_Results.pdf",
+              "page": 1,
+              "quote": "CO2 25 mEq/L 22-30"
+            },
+            "reference": {
+              "value": "22-30",
+              "document": "04_Laboratory_Results.pdf",
+              "page": 1,
+              "quote": "CO2 25 mEq/L 22-30"
+            }
+          },
+          {
+            "name": "BUN",
+            "value": {
+              "value": "18 mg/dL",
+              "document": "04_Laboratory_Results.pdf",
+              "page": 1,
+              "quote": "BUN 18 mg/dL 7-20"
+            },
+            "reference": {
+              "value": "7-20",
+              "document": "04_Laboratory_Results.pdf",
+              "page": 1,
+              "quote": "BUN 18 mg/dL 7-20"
+            }
+          },
+          {
+            "name": "Creatinine",
+            "value": {
+              "value": "0.92 mg/dL",
+              "document": "04_Laboratory_Results.pdf",
+              "page": 1,
+              "quote": "Creatinine 0.92 mg/dL 0.60-1.20"
+            },
+            "reference": {
+              "value": "0.60-1.20",
+              "document": "04_Laboratory_Results.pdf",
+              "page": 1,
+              "quote": "Creatinine 0.92 mg/dL 0.60-1.20"
+            }
+          },
+          {
+            "name": "eGFR",
+            "value": {
+              "value": "72 mL/min/1.73m²",
+              "document": "04_Laboratory_Results.pdf",
+              "page": 1,
+              "quote": "eGFR 72 mL/min/1.73m² >60"
+            },
+            "reference": {
+              "value": ">60",
+              "document": "04_Laboratory_Results.pdf",
+              "page": 1,
+              "quote": "eGFR 72 mL/min/1.73m² >60"
+            }
+          },
+          {
+            "name": "Glucose, Fasting",
+            "value": {
+              "value": "98 mg/dL",
+              "document": "04_Laboratory_Results.pdf",
+              "page": 2,
+              "quote": "Glucose, Fasting 98 mg/dL 70-100"
+            },
+            "reference": {
+              "value": "70-100",
+              "document": "04_Laboratory_Results.pdf",
+              "page": 2,
+              "quote": "Glucose, Fasting 98 mg/dL 70-100"
+            }
+          },
+          {
+            "name": "Calcium",
+            "value": {
+              "value": "9.4 mg/dL",
+              "document": "04_Laboratory_Results.pdf",
+              "page": 2,
+              "quote": "Calcium 9.4 mg/dL 8.5-10.5"
+            },
+            "reference": {
+              "value": "8.5-10.5",
+              "document": "04_Laboratory_Results.pdf",
+              "page": 2,
+              "quote": "Calcium 9.4 mg/dL 8.5-10.5"
+            }
+          },
+          {
+            "name": "Total Protein",
+            "value": {
+              "value": "7.1 g/dL",
+              "document": "04_Laboratory_Results.pdf",
+              "page": 2,
+              "quote": "Total Protein 7.1 g/dL 6.0-8.3"
+            },
+            "reference": {
+              "value": "6.0-8.3",
+              "document": "04_Laboratory_Results.pdf",
+              "page": 2,
+              "quote": "Total Protein 7.1 g/dL 6.0-8.3"
+            }
+          },
+          {
+            "name": "Albumin",
+            "value": {
+              "value": "4.2 g/dL",
+              "document": "04_Laboratory_Results.pdf",
+              "page": 2,
+              "quote": "Albumin 4.2 g/dL 3.5-5.0"
+            },
+            "reference": {
+              "value": "3.5-5.0",
+              "document": "04_Laboratory_Results.pdf",
+              "page": 2,
+              "quote": "Albumin 4.2 g/dL 3.5-5.0"
+            }
+          },
+          {
+            "name": "Total Bilirubin",
+            "value": {
+              "value": "0.8 mg/dL",
+              "document": "04_Laboratory_Results.pdf",
+              "page": 2,
+              "quote": "Total Bilirubin 0.8 mg/dL 0.1-1.2"
+            },
+            "reference": {
+              "value": "0.1-1.2",
+              "document": "04_Laboratory_Results.pdf",
+              "page": 2,
+              "quote": "Total Bilirubin 0.8 mg/dL 0.1-1.2"
+            }
+          },
+          {
+            "name": "Alkaline Phosphatase",
+            "value": {
+              "value": "72 U/L",
+              "document": "04_Laboratory_Results.pdf",
+              "page": 2,
+              "quote": "Alkaline Phosphatase 72 U/L 35-105"
+            },
+            "reference": {
+              "value": "35-105",
+              "document": "04_Laboratory_Results.pdf",
+              "page": 2,
+              "quote": "Alkaline Phosphatase 72 U/L 35-105"
+            }
+          },
+          {
+            "name": "AST",
+            "value": {
+              "value": "24 U/L",
+              "document": "04_Laboratory_Results.pdf",
+              "page": 2,
+              "quote": "AST 24 U/L 10-40"
+            },
+            "reference": {
+              "value": "10-40",
+              "document": "04_Laboratory_Results.pdf",
+              "page": 2,
+              "quote": "AST 24 U/L 10-40"
+            }
+          },
+          {
+            "name": "ALT",
+            "value": {
+              "value": "19 U/L",
+              "document": "04_Laboratory_Results.pdf",
+              "page": 2,
+              "quote": "ALT 19 U/L 7-56"
+            },
+            "reference": {
+              "value": "7-56",
+              "document": "04_Laboratory_Results.pdf",
+              "page": 2,
+              "quote": "ALT 19 U/L 7-56"
+            }
+          },
+          {
+            "name": "FEV1",
+            "value": {
+              "value": "62%",
+              "document": "05_Pulmonary_Function_Tests.pdf",
+              "page": 1,
+              "quote": "1. Moderate obstructive ventilatory defect (FEV1 62% predicted, FEV1/FVC 64%)"
+            },
+            "reference": {
+              "value": ">60%",
+              "document": "05_Pulmonary_Function_Tests.pdf",
+              "page": 2,
+              "quote": "FEV1 >60% predicted suggests adequate respiratory reserve for general anesthesia with appropriate precautions."
+            }
+          },
+          {
+            "name": "FEV1 bronchodilator response",
+            "value": {
+              "value": "90mL (6%)",
+              "document": "05_Pulmonary_Function_Tests.pdf",
+              "page": 1,
+              "quote": "2. Partial bronchodilator response - FEV1 improved 90mL (6%) post-bronchodilator, not meeting criteria for significant reversibility (>12% and >200mL)"
+            },
+            "reference": {
+              "value": ">12% and >200mL",
+              "document": "05_Pulmonary_Function_Tests.pdf",
+              "page": 1,
+              "quote": "2. Partial bronchodilator response - FEV1 improved 90mL (6%) post-bronchodilator, not meeting criteria for significant reversibility (>12% and >200mL)"
+            }
+          }
+        ]
+      }
+    },
+    "output_wording": {
+      "finding": "Suspicious right upper lobe pulmonary nodule",
+      "reason": "Documentation supports a right upper lobe pulmonary nodule described as suspicious for malignancy, with tissue sampling recommended by the radiologist and pulmonologist. Robotic transbronchial biopsy suits the peripheral location accessible via airways and lowers pneumothorax risk given the patient's COPD."
+    },
+    "notes_for_reviewer": [
+      {
+        "note": "The patient's age differs between documents (72 in the request form and notes, 73 in the PFT report).",
+        "evidence": [
+          {
+            "value": "72-year-old",
+            "document": "01_Prior_Auth_Request_Form.pdf",
+            "page": 1,
+            "quote": "Chief Complaint: 72-year-old female with incidentally discovered 18mm right upper lobe pulmonary nodule."
+          },
+          {
+            "value": "Age: 73",
+            "document": "05_Pulmonary_Function_Tests.pdf",
+            "page": 1,
+            "quote": "DOB: 03/15/1952 (Age: 73) Report Date: 11/05/2025"
+          }
+        ]
+      },
+      {
+        "note": "How the nodule was discovered differs: the request form cites a prior chest X-ray, while the clinical notes describe annual screening CT and the CT report lists no prior imaging.",
+        "evidence": [
+          {
+            "value": "CXR revealed suspicious density in RUL",
+            "document": "01_Prior_Auth_Request_Form.pdf",
+            "page": 1,
+            "quote": "CXR revealed suspicious density in RUL."
+          },
+          {
+            "value": "annual low-dose CT lung cancer screening",
+            "document": "02_Clinical_Notes_H_and_P.pdf",
+            "page": 1,
+            "quote": "She underwent annual low-dose CT lung cancer screening on 10/15/2025 given her significant smoking history."
+          },
+          {
+            "value": "No prior imaging available for comparison.",
+            "document": "03_CT_Chest_Report.pdf",
+            "page": 1,
+            "quote": "No prior imaging available for comparison."
+          }
+        ]
+      },
+      {
+        "note": "CPT 31632 (each additional lobe) and 77012 (CT guidance for needle placement) may not fit a single-lobe robotic transbronchial biopsy.",
+        "evidence": [
+          {
+            "value": "31632",
+            "document": "01_Prior_Auth_Request_Form.pdf",
+            "page": 1,
+            "quote": "31632 - Bronchoscopy with transbronchial lung biopsy, each additional lobe"
+          },
+          {
+            "value": "77012",
+            "document": "01_Prior_Auth_Request_Form.pdf",
+            "page": 1,
+            "quote": "77012 - CT guidance for needle placement"
+          }
+        ]
+      },
+      {
+        "note": "Pre-procedure EKG and anesthesia evaluation are not yet completed.",
+        "evidence": [
+          {
+            "value": "EKG - to be obtained",
+            "document": "02_Clinical_Notes_H_and_P.pdf",
+            "page": 3,
+            "quote": "- EKG - to be obtained"
+          },
+          {
+            "value": "Anesthesia pre-op evaluation scheduled",
+            "document": "02_Clinical_Notes_H_and_P.pdf",
+            "page": 3,
+            "quote": "- Anesthesia pre-op evaluation scheduled"
+          }
+        ]
+      },
+      {
+        "note": "The PET-CT report is referred to but is not included in the case; the SUVmax is taken from the clinical notes.",
+        "evidence": [
+          {
+            "value": "PET-CT scan report (10/28/2025)",
+            "document": "01_Prior_Auth_Request_Form.pdf",
+            "page": 2,
+            "quote": "■ PET-CT scan report (10/28/2025) ■ Pulmonary function test results"
+          }
+        ]
+      }
+    ]
+  }
+}
