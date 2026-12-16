@@ -7,7 +7,7 @@ Run: python -m unittest discover tests
 import calendar
 import unittest
 
-from prior_auth.decision import APPROVE, MANUAL_REVIEW, coagulation_status, decide, format_date, name_key, within_reference
+from prior_auth.decision import APPROVE, MANUAL_REVIEW, agreed_date, coagulation_status, decide, format_date, name_key, possible_dates, within_reference
 from prior_auth.pdf_reader import Document, Page
 from prior_auth.schema import CaseExtraction
 
@@ -182,6 +182,25 @@ class DecideTest(unittest.TestCase):
         case = approved_case()
         case["patient_in_each_document"] = case["patient_in_each_document"][:2]
         self.assertEqual(run(case).status, MANUAL_REVIEW)
+
+
+class AmbiguousDateTest(unittest.TestCase):
+    def test_ambiguous_date_has_both_meanings(self):
+        self.assertEqual(possible_dates("03/04/1958"), {"1958-03-04", "1958-04-03"})
+        self.assertEqual(possible_dates("07/22/1955"), {"1955-07-22"})
+
+    def test_other_documents_settle_an_ambiguous_date(self):
+        self.assertEqual(agreed_date(["03/04/1958", "April 3, 1958"]), "1958-04-03")
+        self.assertEqual(agreed_date(["03/04/1958", "March 4, 1958"]), "1958-03-04")
+        self.assertIsNone(agreed_date(["03/04/1958", "03/04/1958"]))  # still two possible days
+        self.assertIsNone(agreed_date(["03/04/1958", "05/06/1958"]))  # no common day
+
+    def test_ambiguous_date_agreeing_with_a_clear_date_is_the_same_patient(self):
+        documents = DOCUMENTS[:2] + [Document(name="lab.pdf", pages=[Page(number=1, text="Patient: TEST, ANNA DOB: 1 January 1950\nINR 1.0 0.9-1.1\nPatient is suitable for invasive procedures.")])]
+        case = approved_case()
+        case["patient_in_each_document"][2]["date_of_birth"] = ev("1 January 1950", "lab.pdf", "DOB: 1 January 1950")
+        decision = decide(CaseExtraction.model_validate(case), documents)
+        self.assertEqual(decision.status, APPROVE, decision.reasons)
 
 
 class NameKeyTest(unittest.TestCase):

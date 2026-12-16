@@ -13,7 +13,7 @@ import re
 import sys
 from pathlib import Path
 
-from prior_auth.decision import APPROVE, coagulation_status, decide, first_number, format_date
+from prior_auth.decision import APPROVE, agreed_date, coagulation_status, decide, first_number, format_date
 from prior_auth.extractor import extract_case
 from prior_auth.pdf_reader import read_case
 from prior_auth.verify import find_problem
@@ -42,6 +42,14 @@ def format_lung_rads(text: str | None) -> str | None:
     return match.group(1) if match else None
 
 
+def date_of_birth(extraction) -> str | None:
+    """The date of birth as YYYY-MM-DD. An ambiguous date such as 03/04/1958 is settled by the other documents
+    when they write the same date unambiguously; otherwise the US order (month/day) is used, as in Medicare forms."""
+    written = [extraction.request.patient.date_of_birth.value]
+    written += [p.date_of_birth.value for p in extraction.patient_in_each_document if p.date_of_birth.value]
+    return agreed_date([d for d in written if d]) or format_date(extraction.request.patient.date_of_birth.value)
+
+
 def build_result(extraction, decision) -> dict:
     """The final output, in exactly the structure and formats of the assignment."""
     request, summary, wording = extraction.request, extraction.clinical_summary, extraction.output_wording
@@ -53,7 +61,7 @@ def build_result(extraction, decision) -> dict:
         "case_id": request.case_id.value or None,
         "patient": {
             "name": format_name(request.patient.name.value),
-            "date_of_birth": format_date(request.patient.date_of_birth.value),
+            "date_of_birth": date_of_birth(extraction),
             "mrn": request.patient.mrn.value or None,
         },
         "request": {

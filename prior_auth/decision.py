@@ -54,6 +54,24 @@ def format_date(date: str | None) -> str | None:
     return None
 
 
+def possible_dates(date: str | None) -> set[str]:
+    """Every date the text can mean. '03/04/1958' can be March 4 or April 3; 'April 3, 1958' only April 3.
+    A text that is not a known date form is kept as its digits, so it can still be compared."""
+    dates = set()
+    for date_format in DATE_FORMATS:
+        try:
+            dates.add(datetime.strptime((date or "").strip(), date_format).strftime("%Y-%m-%d"))
+        except ValueError:
+            pass
+    return dates or {re.sub(r"\D", "", date or "")}
+
+
+def agreed_date(dates: list[str]) -> str | None:
+    """The one date that all the written dates can mean together, or None if there is no single such date."""
+    common = set.intersection(*(possible_dates(d) for d in dates)) if dates else set()
+    return next(iter(common)) if len(common) == 1 and "-" in next(iter(common)) else None
+
+
 def first_number(text: str | None) -> float | None:
     match = re.search(r"\d+(?:\.\d+)?", text or "")
     return float(match.group()) if match else None
@@ -120,10 +138,6 @@ def coagulation_status(extraction: CaseExtraction) -> str:
     return "Normal" if all(results) else "Abnormal"
 
 
-def dob_key(date_of_birth: str) -> str:
-    return format_date(date_of_birth) or re.sub(r"\D", "", date_of_birth)
-
-
 def decide(extraction: CaseExtraction, documents: list[Document]) -> Decision:
     reasons, notes = [], []
     request = extraction.request
@@ -133,7 +147,8 @@ def decide(extraction: CaseExtraction, documents: list[Document]) -> Decision:
     other_patient_documents = {
         p.document for p in patients
         if (p.name.value and name_key(p.name.value) != name_key(request.patient.name.value))
-        or (p.date_of_birth.value and dob_key(p.date_of_birth.value) != dob_key(request.patient.date_of_birth.value))
+        or (p.date_of_birth.value
+            and not possible_dates(p.date_of_birth.value) & possible_dates(request.patient.date_of_birth.value))
     }
 
     def check(evidence: Evidence, label: str, allow_other_patient: bool = False) -> None:
@@ -153,7 +168,8 @@ def decide(extraction: CaseExtraction, documents: list[Document]) -> Decision:
 
     # Rule 0: every document names the same patient. Names are compared by last and first name (middle names
     # and initials ignored),
-    # dates of birth as dates (07/22/1955 and July 22, 1955 are the same), or by their digits if not readable.
+    # dates of birth by every day they can mean (07/22/1955 and July 22, 1955 are the same; 03/04/1958 can be
+    # March 4 or April 3), or by their digits if not readable.
     for document in documents:
         if not any(p.document == document.name for p in patients):
             reasons.append(f"same patient: no patient name and date of birth given for {document.name}")
@@ -163,7 +179,9 @@ def decide(extraction: CaseExtraction, documents: list[Document]) -> Decision:
     # A document without a name or date of birth is already reported above as missing; compare only the given ones.
     if len({name_key(p.name.value) for p in patients if p.name.value}) > 1:
         reasons.append("same patient: the patient name differs between documents")
-    if len({dob_key(p.date_of_birth.value) for p in patients if p.date_of_birth.value}) > 1:
+    # Two dates agree if they can mean the same day: 03/04/1958 agrees with both 'March 4' and 'April 3, 1958'.
+    written = [p.date_of_birth.value for p in patients if p.date_of_birth.value]
+    if written and not set.intersection(*(possible_dates(d) for d in written)):
         reasons.append("same patient: the date of birth differs between documents")
 
     target = extraction.target_finding
