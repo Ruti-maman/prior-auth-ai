@@ -23,3 +23,8 @@ python -m prior_auth.pdf_reader /path/to/case_folder
 ```
 Prints every document found, its page count and the start of its text.
 Duplicates (an identical file or identical text) are read once and reported.
+
+## Notes on the sample case
+- The PET-CT report itself is not in the case folder. Its result appears only as a quote in the request
+  form and the clinical summary. The stronger support for the tissue-sampling recommendation is therefore
+  the independent radiologist's report: "tissue sampling recommended".

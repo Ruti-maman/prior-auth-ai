@@ -24,11 +24,18 @@ class Document:
     pages: list[Page]
 
     def text_with_page_markers(self) -> str:
-        """Full text with a marker before each page, so the LLM can tell us the page."""
+        """Prepare the document for the LLM: all pages joined into one text.
+        Each page starts with a marker like "[file.pdf | page 2]",
+        so the LLM can tell us exactly where it found each value.
+        """
         return "\n".join(f"[{self.name} | page {p.number}]\n{p.text}" for p in self.pages)
 
 
 def read_pdf(path: Path) -> Document:
+    """Turn one PDF file into a Document: its text, page by page, with page numbers.
+    Pages are kept separate so the code can flag empty pages and, later,
+    check each quote from the LLM against the page it cites.
+    """
     with pdfplumber.open(path) as pdf:
         pages = [Page(number=i, text=page.extract_text() or "") for i, page in enumerate(pdf.pages, start=1)]
     return Document(name=path.name, pages=pages)
