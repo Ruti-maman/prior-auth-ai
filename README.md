@@ -1,11 +1,64 @@
 # Prior Authorization AI Reviewer
 
-Reviews a prior-authorization request for a tissue biopsy. It reads the case documents (any number of PDFs),
-uses an LLM to find the written evidence for each approval condition, checks every piece of evidence in code,
-and returns a recommendation, `APPROVE` or `MANUAL_REVIEW`, with its reason.
+An AI tool for the claims team. It reads the documents of a prior-authorization request for a lung biopsy,
+checks them against the approval conditions, and recommends **`APPROVE`** or **`MANUAL_REVIEW`**, with the reason.
 
-**Input:** a folder of text-based PDF files (one case). Other file types in the folder are ignored, and scanned
-pages without a text layer are not read. The tool only reads the documents; it never changes them.
+> **The AI reads and quotes. The code decides.**
+> Every value in the result can be traced to a document, a page and an exact quote, and every quote is checked
+> against the documents before it is used. When anything is missing, unclear or contradictory, the case goes to a
+> person.
+
+## At a glance
+
+| | |
+|---|---|
+| **Input** | A folder of PDF documents for one case, any number of files |
+| **Output** | The result in the required JSON format, and an evidence file with the source of every value |
+| **Decision** | `APPROVE` only when every condition is proven by verified quotes; otherwise `MANUAL_REVIEW` with every reason |
+| **AI model** | Claude (Anthropic), used only to read and quote |
+| **Sample case** | `PA-2025-847291` → `APPROVE`, identical to the expected result field by field |
+
+## How it works
+
+```
+ case folder (PDFs)
+        │
+  1. Read      pdf_reader.py   PDF → text, page by page; duplicate files are read once
+        │
+  2. Extract   extractor.py    Claude fills a fixed form: values, answers and exact quotes with document and page
+        │
+  3. Verify    verify.py       every quote must be on the page it names, or it does not count
+        │
+  4. Decide    decision.py     fixed rules in code: same patient, same nodule, four conditions, test ranges
+        │
+  5. Output    main.py         output/<case_id>.json  +  output/<case_id>.evidence.json
+```
+
+## Result for the sample case
+
+`output/PA-2025-847291.json`:
+
+```json
+{
+  "case_id": "PA-2025-847291",
+  "patient": { "name": "Margaret A. Johnson", "date_of_birth": "1952-03-15", "mrn": "847291" },
+  "request": {
+    "procedure": "Robotic-Assisted Transbronchial Lung Biopsy",
+    "cpt_codes": ["31629", "31632", "77012"],
+    "requested_date": "2025-12-10"
+  },
+  "clinical_summary": {
+    "finding": "Suspicious right upper lobe pulmonary nodule",
+    "nodule_size": "18 x 15 mm", "lung_rads": "4B", "suv_max": 4.2,
+    "fev1_percent": 62, "dlco_percent": 58, "coagulation_status": "Normal"
+  },
+  "recommendation": { "status": "APPROVE", "reason": "..." }
+}
+```
+
+All 15 values match the expected result of the assignment. The reason is written from the verified evidence, so
+its wording differs from the example while saying the same thing. The evidence file holds 147 quotes, all found
+in the documents.
 
 ## How to run
 
@@ -31,84 +84,77 @@ Run the review on a case folder:
 python -m prior_auth.main <path/to/case_folder>
 ```
 
-The result is printed and saved to `output/<case_id>.json`. The sources behind every value (document, page and
-quote), the decision reasons and the notes for the reviewer are saved to `output/<case_id>.evidence.json`.
-It also keeps request details that are not part of the result format, each with its quote: the requesting
-physician, the facility, the diagnoses (ICD-10) and any stated risk of malignancy (for example the Brock model).
-One run on the sample case costs about $0.30–0.40 and takes a few minutes.
+The result is printed and saved to `output/<case_id>.json`. The evidence file `output/<case_id>.evidence.json`
+holds the source of every value (document, page and quote), the reasons for the decision and notes for the
+reviewer. It also keeps request details that are not part of the result format, each with its quote: the
+requesting physician, the facility, the diagnoses (ICD-10) and any stated risk of malignancy (for example the
+Brock model). One run costs about $0.30–0.40 and takes a few minutes.
 
 Checks that need no API key:
 
 ```bash
-python -m unittest discover tests            # 35 tests of the quote check, the decision rules and the output format
+python -m unittest discover tests             # 35 tests of the quote check, the decision rules and the output format
 python -m prior_auth.pdf_reader <case_folder> # step 1 only: the documents and pages that were read
 ```
 
-## Output for the sample case
-
-`output/PA-2025-847291.json` holds the full result. Its structure and values match the expected result of the
-assignment field by field, with `"status": "APPROVE"`. The reason is written from the verified evidence, so its
-wording differs from the example while saying the same thing.
-
 ## How the recommendation is made
 
-The LLM reads and quotes; the code decides.
+`APPROVE` only if **all** of these hold. Otherwise `MANUAL_REVIEW`, listing every reason found.
 
-1. **Read** (`pdf_reader.py`). Every PDF in the folder becomes text, page by page, with PDFium (the PDF engine of
-   Chrome), which decodes each font by the PDF standard. Duplicate files, or files with the same text, are read once.
-2. **Extract** (`extractor.py`, `llm_client.py`). The text is sent to Claude with the rules in
-   `review_instructions.md`. Claude must return a fixed form (`schema.py`): for each condition an answer
-   (`yes`, `unclear` or `no`), an explanation and exact quotes with document and page. It must not use outside
-   knowledge or guess.
-3. **Verify** (`verify.py`). Every quote must appear on the page it names, and every value inside that page.
-   A quote that is not found does not count.
-4. **Decide** (`decision.py`). `APPROVE` only if all of these hold, otherwise `MANUAL_REVIEW` with every reason found:
-   - all documents name the same patient (last and first name, middle initials ignored, and the date of birth),
-     and no evidence comes from a document that names a different patient. Dates of birth are compared by every
-     day they can mean: "07/22/1955" and "July 22, 1955" agree, and an ambiguous "03/04/1958" agrees with both
-     "March 4, 1958" and "April 3, 1958";
-   - the target finding is the same in the request and in the imaging report (location, and size when given);
-   - each of the four conditions of the assignment is answered `yes`, with verified quotes:
-     1. a suspicious finding that requires further investigation,
-     2. a physician's recommendation for tissue sampling,
-     3. the procedure matches the findings and the patient's condition,
-     4. the pre-procedure tests show no clear contraindication;
-   - every deciding measured value is inside the range or threshold printed in the documents; the code makes this
-     comparison, not the LLM. In condition 4 only the safety tests decide (clotting tests, platelets, FEV1); other
-     values outside their range, such as glucose, are listed for the reviewer. A clotting result printed without
-     a range cannot be judged and leads to manual review. Ranges and thresholds are read in the usual written
-     forms ("0.9-1.1", "0.9 to 1.1", ">60%", "8mm or larger"). FEV1 is not required: when the report states a
-     threshold, a value that does not meet it stops the case; without a threshold, the physician's statement decides.
-5. **Output** (`main.py`). Values are copied from the documents and formatted by code (names, dates, numbers,
-   codes). The coagulation status is set by code from the clotting tests. Only the short finding phrase and,
-   for `APPROVE`, the reason are written by the LLM from the verified evidence. For `MANUAL_REVIEW` the code
-   writes the reason.
+1. **Same patient in every document.** Last and first name (a middle initial is ignored) and date of birth. No
+   evidence may come from a document that names a different patient. Dates are compared by every day they can
+   mean: "07/22/1955" and "July 22, 1955" agree, and "03/04/1958" agrees with both March 4 and April 3.
+2. **Same nodule.** The target in the request and in the imaging report is in the same location (and of the same
+   size, when given).
+3. **The four conditions of the assignment**, each answered `yes` by Claude with verified quotes:
+   1. a suspicious finding that requires further investigation,
+   2. a physician's recommendation for tissue sampling,
+   3. the procedure matches the findings and the patient's condition,
+   4. the pre-procedure tests show no clear contraindication.
+
+   Hedged wording ("cannot be excluded", "indeterminate") does not count as suspicious, and a recommendation
+   written only in the request form does not count as a physician's recommendation.
+4. **Test values inside their printed ranges.** Claude copies the value and the range; the code compares them.
+   The safety tests decide: clotting tests, platelets, and FEV1 when a threshold is printed. Other values out of
+   range, such as glucose, are listed for the reviewer. A clotting result without a printed range cannot be
+   judged, so it goes to a person.
+
+**Who writes what in the result:** names, dates, numbers and codes are copied from the documents and formatted by
+code, and the coagulation status is set by code. Only the short finding phrase and, for `APPROVE`, the reason are
+written by Claude from the verified evidence. For `MANUAL_REVIEW` the code writes the reason.
+
+## Why the result can be trusted
+
+- **No invented evidence.** A quote that is not found on its page is rejected.
+- **No arithmetic by the AI.** Every comparison of a value with its range is done in code.
+- **No guessing.** Claude is told to use only the documents. A missing or unclear point is answered `unclear`,
+  which leads to manual review.
+- **Doubt goes to a person.** The tool never rejects a request; it only approves a case that is fully proven.
+- **The documents are never changed.** The tool only reads them.
+- **Everything can be checked.** The evidence file shows where each value came from.
 
 ## Testing
 
 - **Unit tests** (`tests/`): fake quotes, wrong pages, values out of range, a different patient in one document,
   the wrong nodule, and more. Each must lead to the expected result.
-- **Practice cases**: 21 made-up cases with fictional patients, run through the whole tool. Each was written to
-  test one or more traps, and the expected result was written down before running. Examples: clotting tests or
-  platelets out of range, no recommendation for tissue sampling, two nodules in one lobe, a lab report of another
-  patient with the same name, a scanned page, a duplicate document, a left/right contradiction, hedged wording
-  ("cannot be excluded"), a physician-stated contraindication, a different procedure recommended, an addendum that
-  downgrades the finding, growth between two CT reports, values exactly on the edge of their range, a missing
-  middle initial, and a long case with many irrelevant abnormal values.
-  The failures found the gaps that are now fixed in code: thresholds written in words, ranges written with "to",
-  dates written in different forms, a missing middle initial, values that do not concern procedure safety, and
-  evidence taken from another patient's document. With the current code all 21 cases and the sample case give the
-  expected result when re-checked on their saved model answers. In every run, every quote returned by the model
-  was checked against the documents; none was invented.
-- On the sample case, the first run returned `MANUAL_REVIEW` because the checks caught a value the LLM had
-  paraphrased instead of copying, and a "≥" sign garbled by the PDF reader. Both were fixed (stricter
-  instructions, and the PDFium reader). A later run was cut off at the output limit, and the limit was raised.
+- **21 practice cases** with fictional patients, run through the whole tool. Each hides one or more traps, and
+  the expected result was written down before running. Examples: clotting tests out of range, no recommendation
+  for tissue sampling, two nodules in one lobe, a lab report of another patient with the same name, a scanned
+  page, a duplicate document, a left/right contradiction, a physician-stated contraindication, an addendum that
+  downgrades the finding, values exactly on the edge of their range, and a long case with many irrelevant
+  abnormal values.
+- **What the failures taught.** Ranges and thresholds are written in many ways, and the first version understood
+  only some of them. Now the code also reads a range written with a word ("0.9 to 1.1", not only "0.9-1.1") and
+  a threshold written in words ("8mm or larger", "at least 60%", not only "≥8mm"). Other fixes: dates in
+  different forms, a missing middle initial, abnormal values that do not concern biopsy safety, and evidence taken
+  from another patient's document. With the current code, all 21 practice cases and the sample case give the
+  expected result (re-checked on their saved model answers), and no quote was ever invented.
 
 ## Notes on the sample case
 
 The tool lists these for the reviewer; they do not change the decision:
 - The PET-CT report is referred to but is not in the case; its result appears only in the request form and the
-  clinical summary. The independent radiologist's "tissue sampling recommended" is therefore the stronger support.
+  clinical summary.
 - The age is 72 in the request form and 73 in the pulmonary function report.
 - How the nodule was found differs between documents (chest X-ray in the request form, screening CT elsewhere).
 - CPT 31632 is for an additional lobe, although one lobe is targeted, and CPT 77012 is for needle placement
@@ -117,27 +163,47 @@ The tool lists these for the reviewer; they do not change the decision:
 
 ## Known limitations
 
-- Scanned pages (images without text) are not read, and checkboxes cannot be told apart (all are drawn as the
-  same square).
+- Scanned pages (images without text) are not read, and checkboxes cannot be told apart.
 - The quote check catches invented evidence, not a misunderstanding of a genuine quote. The explanations and
   quotes are kept so a person can check them.
-- An ambiguous date such as 03/04/1958 is settled by the other documents when one of them writes the date
-  unambiguously; if none does, the output uses the US order (month/day), as in Medicare forms. Dates with a
-  two-digit year are not guessed.
-- The finding phrase and the reason are written by the LLM, so their wording can vary between runs.
-- The practice cases were written by the same author as the rules, so they mostly test the risks the author
-  thought of. A test set written by someone else would be a stronger test.
-- The age stated in a document is not checked against the date of birth, and old imaging is not flagged by a
-  rule; the model lists such points as notes for the reviewer.
+- An ambiguous date such as 03/04/1958 is settled by another document that writes it unambiguously; if none
+  does, the US order (month/day) is used, as in Medicare forms. A two-digit year is not guessed.
+- The finding phrase and the reason are written by Claude, so their wording can vary between runs.
+- The age is not checked against the date of birth, and old imaging is not flagged by a rule; Claude lists such
+  points as notes for the reviewer.
 - The rules are written for biopsy requests. Other procedures would need their own rules.
-- The free tiers of some LLM providers may use the content sent to them; real patient data needs a paid or
-  enterprise agreement.
+- Real patient data must be sent only under a paid or enterprise agreement with the AI provider.
 
-## What could be improved with more time
+## Next steps
 
-- Read scanned pages and checkboxes by also sending page images to the model, while keeping the text check
+- **Connect to the claims system.** Pick a member from the members table by name or ID, fetch the documents of
+  their open request, run the review and write the result back to their file. A whole queue of requests could
+  then be reviewed in one run.
+- **Open a Jira ticket for manual review**, with the reasons and the quotes, so the reviewer starts from the
+  points that need checking instead of from the first page.
+- **A reviewer screen for non-programmers:** the recommendation at the top, and next to each condition the quote,
+  highlighted on the original PDF page, with one click.
+- **Ask for what is missing.** When a document is missing (as the PET-CT report here), draft a request to the
+  provider listing exactly what is needed.
+- **Learn from the reviewers.** Record the reviewer's final decision next to the tool's recommendation, to measure
+  accuracy and find which rules need tuning.
+- **Coverage rules from the insurer's policy** kept in a separate file, so they can change without changing code.
+- **Read scanned pages and checkboxes** by also sending page images to the model, while keeping the text check
   where text exists.
-- Check consistency between documents in code (ages, dates, codes against the planned procedure).
-- Keep the practice cases as a test set with their expected results, and run it on every change.
-- Coverage rules from the insurer's policy, kept in a separate file so they can change without changing code.
-- A simple interface for reviewers who are not programmers.
+- **Keep the practice cases as a regression set** and run it on every change.
+
+## Project structure
+
+```
+prior_auth/
+  pdf_reader.py            1. reads the PDFs and skips duplicates
+  extractor.py             2. sends the documents and the instructions to Claude
+  llm_client.py               the connection to the Claude API
+  review_instructions.md      the rules Claude follows
+  schema.py                   the fixed form Claude must fill
+  verify.py                3. checks every quote against the documents
+  decision.py              4. the approval rules
+  main.py                  5. runs everything and writes the result
+tests/                     unit tests
+output/                    the result and the evidence file for the sample case
+```
