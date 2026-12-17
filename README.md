@@ -60,6 +60,18 @@ All 15 values match the expected result of the assignment. The reason is written
 its wording differs from the example while saying the same thing. The evidence file holds 147 quotes, all found
 in the documents.
 
+## Setup, step by step
+
+1. Install Python 3.12 or newer from python.org (tick "Add Python to PATH" during installation).
+2. Open a terminal in the project folder and create a virtual environment:
+   `python -m venv .venv` and then `.venv\Scripts\activate`
+3. Install the libraries: `pip install -r requirements.txt`
+4. Copy `.env.example` to a new file named `.env`, open it, and paste your Anthropic API key after the equals sign. The `.env` file is ignored by git, so the key is never uploaded.
+5. Keep the case PDFs in a folder outside the project, never inside it.
+6. Run the tool as described in "How to run" below.
+
+Common problems: if `python` is not recognized, reinstall Python with "Add Python to PATH" ticked. If the tool says the key is missing, check that `.env` sits in the project's main folder.
+
 ## How to run
 
 Requires Python (tested with 3.14) and an Anthropic API key.
@@ -169,7 +181,6 @@ The tool lists these for the reviewer; they do not change the decision:
 - An ambiguous date such as 03/04/1958 is settled by another document that writes it unambiguously; if none
   does, the US order (month/day) is used, as in Medicare forms. A two-digit year is not guessed.
 - The finding phrase and the reason are written by Claude, so their wording can vary between runs.
-- The age is not checked against the date of birth, and old imaging is not flagged by a rule; Claude lists such
   points as notes for the reviewer.
 - The rules are written for biopsy requests. Other procedures would need their own rules.
 - Real patient data must be sent only under a paid or enterprise agreement with the AI provider.
