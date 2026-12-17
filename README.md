@@ -181,7 +181,6 @@ The tool lists these for the reviewer; they do not change the decision:
 - An ambiguous date such as 03/04/1958 is settled by another document that writes it unambiguously; if none
   does, the US order (month/day) is used, as in Medicare forms. A two-digit year is not guessed.
 - The finding phrase and the reason are written by Claude, so their wording can vary between runs.
-  points as notes for the reviewer.
 - The rules are written for biopsy requests. Other procedures would need their own rules.
 - Real patient data must be sent only under a paid or enterprise agreement with the AI provider.
 
