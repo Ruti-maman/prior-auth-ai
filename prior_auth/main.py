@@ -107,6 +107,17 @@ def reviewer_notes(extraction, documents) -> list[dict]:
     ]
 
 
+def pages_without_text(documents) -> list[str]:
+    """Pages with no text, usually scans: the tool cannot read them, so the reviewer should."""
+    return [
+        f"{d.name} page {p.number}: no text, probably a scanned page, so the tool could not read it. "
+        "Please check it by eye."
+        for d in documents
+        for p in d.pages
+        if not p.text.strip()
+    ]
+
+
 def main(folder: Path) -> None:
     documents, duplicates = read_case(folder)
     extraction, usage = extract_case(documents)
@@ -118,6 +129,7 @@ def main(folder: Path) -> None:
         "notes_for_reviewer": reviewer_notes(extraction, documents),
         "unverified_values": unverified_values(extraction, documents),
         "duplicate_files_skipped": duplicates,
+        "pages_without_text": pages_without_text(documents),
         "extraction": extraction.model_dump(),
     }
 
