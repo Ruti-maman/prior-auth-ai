@@ -22,6 +22,7 @@ def build_content(documents: list[Document]) -> str:
 def extract_case(documents: list[Document]):
     """Return the filled-in form for the case, and the token usage of the request."""
     instructions = INSTRUCTIONS_FILE.read_text(encoding="utf-8")
+    # CaseExtraction (from schema.py) is the fixed form Claude must fill in.
     return ask_structured(instructions, build_content(documents), CaseExtraction)
 
 
@@ -29,6 +30,7 @@ if __name__ == "__main__":
     if len(sys.argv) != 2:
         sys.exit("Usage: python -m prior_auth.extractor <case_folder>")
     documents, _ = read_case(Path(sys.argv[1]))
+    # Send to Claude: get back the filled-in form and the token usage (this call costs money).
     extraction, usage = extract_case(documents)
     print(extraction.model_dump_json(indent=2))
     print(f"\ninput tokens: {usage.input_tokens}, output tokens: {usage.output_tokens}", file=sys.stderr)
